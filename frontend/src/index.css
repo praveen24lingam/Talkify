@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-background: #ece5dd;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f0f2f5;
+  --color-border: #e0e0e0;
+  --color-accent: #128c7e;
+  --color-accent-hover: #0e7066;
+  --color-success: #22c55e;
+  --color-text-primary: #111827;
+  --color-text-secondary: #667781;
+  --color-text-muted: #9ca3af;
+  --color-danger: #ef4444;
+  --color-sent-bubble: #dcf8c6;
+  --color-sent-bubble-text: #111827;
+  --color-header-bg: #128c7e;
+  --color-header-text: #ffffff;
+  --color-chat-bg: #e5dcd4;
+  --color-chat-empty-bg: #ffeecd;
+  --color-chat-empty-text: #54656f;
+}
+
+.dark {
+  --color-background: #0f1720;
+  --color-surface: #1a2633;
+  --color-surface-elevated: #243445;
+  --color-border: #34495f;
+  --color-accent: #1f9d8f;
+  --color-accent-hover: #17786d;
+  --color-success: #22c55e;
+  --color-text-primary: #e6edf3;
+  --color-text-secondary: #b4c0cc;
+  --color-text-muted: #8ea0b2;
+  --color-danger: #f87171;
+  --color-sent-bubble: #214c45;
+  --color-sent-bubble-text: #e6edf3;
+  --color-header-bg: #143a45;
+  --color-header-text: #e6edf3;
+  --color-chat-bg: #121c26;
+  --color-chat-empty-bg: #253341;
+  --color-chat-empty-text: #cfdae5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: "Inter", sans-serif;
+}

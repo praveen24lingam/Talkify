@@ -1,0 +1,29 @@
+[dotenv@17.3.1] injecting env (4) from .env -- tip: ‘‹÷¥©≈  override existing env vars with { override: true }
+Connected to DB for direct verification.
+--- Registering Test Users ---
+1. UserA connected
+2. UserB connected
+3. MongoDB UserA.isOnline is true
+4. UserB received message:receive
+5. UserA received 'delivered' status automatically
+6. UserA received 'read' status
+7. UserB received typing:start
+8. UserB received typing:stop
+9. Disconnecting UserA
+11. UserB received presence:update (isOnline: false)
+10. MongoDB UserA.isOnline is false, lastSeen updated
+
+--- TEST SUMMARY ---
+All 11 steps completed. Printing results:
+{
+  connectA: true,
+  connectB: true,
+  dbOnlineTrue: true,
+  msgReceivedB: true,
+  deliveredStatusA: true,
+  readStatusA: true,
+  typingStartB: true,
+  typingStopB: true,
+  dbOnlineFalse: true,
+  presenceUpdateB: true
+}

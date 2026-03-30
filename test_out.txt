@@ -1,0 +1,27 @@
+--- Registering Users ---
+1. Search exactly User B:
+Status: 200 Items: 2 Contains User A? false
+
+2. Search too short:
+Status: 400 Query must be at least 2 characters
+
+3. Search nobody:
+Status: 200 Items: 0
+
+4. Create Conversation:
+Status: 200 Conv ID: 69bfbea2ce90ae303190114d
+
+5. Create Exact Same Conversation:
+Status: 200 Conv ID (should match above): 69bfbea2ce90ae303190114d
+
+6. Get All Conversations for User A:
+Status: 200 Items: 1 Populated participants length: 2
+
+7. Get Messages for Conv A (Empty):
+Status: 200 Items: 0
+
+8. Get Messages for Conv B (Empty):
+Status: 200 Items: 0
+
+9. Get Messages fake ID:
+Status: 403 Not allowed
