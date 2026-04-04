@@ -1,294 +1,285 @@
-﻿# Talkify – WhatsApp‑style Real‑time Chat App
+<div align="center">
 
-Talkify is a full‑stack, WhatsApp Web–style 1‑to‑1 chat application with real‑time messaging, message statuses, online presence, typing indicators, reactions, and rich profile/settings management. The stack is **React + Vite + Tailwind** on the frontend and **Node.js + Express + MongoDB + Socket.io** on the backend.
+<img src="https://img.shields.io/badge/Chat-App-blue?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Chat App" />
 
-> Tip: Open the app in two different browsers or tabs (two different accounts) to see real‑time updates, presence, typing, and message statuses in action.
+# 💬 Chat App — Real-Time 1-to-1 Messaging
 
----
+**A WhatsApp-style real-time chat application with modern UI and powerful features**
 
-## Features
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://reactjs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-Express%205-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://mongodb.com/)
+[![Socket.io](https://img.shields.io/badge/Socket.io-Real--Time-010101?style=flat-square&logo=socket.io&logoColor=white)](https://socket.io/)
+[![Vite](https://img.shields.io/badge/Vite-Build%20Tool-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind-CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![JWT](https://img.shields.io/badge/JWT-Auth-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)](https://jwt.io/)
+[![Cloudinary](https://img.shields.io/badge/Cloudinary-Media-3448C5?style=flat-square&logo=cloudinary&logoColor=white)](https://cloudinary.com/)
 
-**Real‑time chat & delivery**
-- 1‑to‑1 conversations with **Socket.io** for real‑time updates.
-- Message status lifecycle: **sent → delivered → read** (controlled by user read‑receipt setting).
-- **Typing indicators** per conversation.
-- **Online / offline presence** with last‑seen timestamps and a global “reconnecting…” banner when the socket is offline.
-
-**Messages & conversations**
-- Text and **image messages** (images are uploaded to **Cloudinary**).
-- **Reply** to a specific message with inline preview in the bubble.
-- **Edit** your own messages with “edited” metadata.
-- **Delete for me** or **delete for everyone** (replaced with “This message was deleted”).
-- **Reactions** with multiple emojis per message and real‑time updates.
-- **Star / unstar messages** to bookmark important messages.
-- **Forward messages** to another conversation.
-- Per‑conversation **search** with server‑side filtering.
-- **Pin** conversations to the top and **mute** conversations (affects local notifications/sounds).
-- Unread count badges per chat and unread count in the **browser tab title**.
-
-**User accounts & auth**
-- Email/password **registration & login** with **JWT**.
-- Persistent login using localStorage and a `/api/auth/verify` endpoint.
-- **Forgot password** flow using email + secure token and a **reset password** page.
-- Per‑user **settings**:
-  - Show/hide **last seen**.
-  - Enable/disable **read receipts**.
-  - Enable/disable **message sound**.
-- **Avatar upload** via Cloudinary.
-- **Change password** from the profile panel.
-- **Delete account**, which also cleans up conversations and messages.
-
-**Privacy & blocking**
-- **Block/unblock users**; blocked users cannot start or continue conversations.
-- User search automatically excludes users you blocked and users who blocked you.
-
-**UI/UX**
-- WhatsApp Web–inspired responsive layout (sidebar + chat panel) with mobile optimizations.
-- Modern UI built with Tailwind (dark/light theming via localStorage + `document.documentElement` class).
-- In‑tab **desktop notifications** and subtle **beep** sound for new messages (both respect mute/sound settings and tab visibility).
-- Skeleton loaders and clear error states for loading conversations and messages.
+</div>
 
 ---
 
-## Tech Stack
+## 📋 Table of Contents
 
-**Frontend**
-- React (with hooks and context)
-- React Router (protected/public routes)
-- Vite (bundler/dev server)
-- Tailwind CSS + PostCSS + Autoprefixer
-- Axios (REST API client with auth interceptor)
-- Socket.io‑client (real‑time events)
-- Day.js (date/time formatting)
-- Emoji‑mart (emoji picker)
-
-**Backend**
-- Node.js + Express
-- MongoDB + Mongoose (models for `User`, `Conversation`, `Message`)
-- Socket.io (websocket server with JWT auth middleware)
-- JSON Web Tokens (`jsonwebtoken`) for auth
-- Bcrypt (`bcryptjs`) for password hashing
-- Cloudinary + Multer (file uploads for avatars and message images)
-- Nodemailer (Gmail‑based password reset emails)
-- CORS, dotenv, express‑rate‑limit (optional), etc.
-
-**Deployment (example setup)**
-- Frontend: Vercel / Netlify / any static host.
-- Backend: Render / Railway / any Node host.
-- MongoDB Atlas (managed MongoDB).
-- Cloudinary for media storage.
-
-You can adapt hosting providers as needed; just keep the environment variables in sync.
+- [Overview](#-overview)
+- [Tech Stack](#-tech-stack)
+- [Core Features](#-core-features)
+- [Project Structure](#-project-structure)
+- [Environment Variables](#-environment-variables)
+- [Getting Started](#-getting-started)
+- [Build & Deployment](#-build--deployment)
 
 ---
 
-## Project Structure
+## 🌟 Overview
 
-```text
-.
+A full-stack real-time chat application built with the **MERN stack** and **Socket.io**, featuring 1-to-1 conversations, online presence, typing indicators, read receipts, media messages, message reactions, and a modern responsive UI with dark/light theme support.
+
+---
+
+## 🛠 Tech Stack
+
+### Frontend
+| Technology | Purpose |
+|---|---|
+| React 18 | SPA with `react-router-dom` routing |
+| Vite | Dev server & production build |
+| Tailwind CSS | Styling + dark/light theme support |
+| Axios | HTTP client with interceptors |
+| Socket.io Client | Real-time communication |
+| dayjs | Date/time formatting |
+| emoji-mart | Emoji picker |
+
+### Backend
+| Technology | Purpose |
+|---|---|
+| Node.js + Express 5 | REST API server |
+| MongoDB + Mongoose | Database & data models |
+| Socket.io Server | Real-time events & presence |
+| JSON Web Tokens (JWT) | Authentication |
+| bcryptjs | Password hashing |
+| Cloudinary + multer | Avatar & image upload/storage |
+| Nodemailer | Password reset emails via Gmail |
+| express-rate-limit | Rate limiting |
+
+---
+
+## ✨ Core Features
+
+### 🔐 Authentication & Security
+- User registration with full name, email, and password
+- JWT-based login with protected API routes
+- Frontend protected routes (unauthenticated users redirected to login)
+- **Password reset flow:** email with secure token → `/reset-password/:token`
+- Password update from profile settings
+- Full account deletion (removes user, conversations, and messages)
+
+### 👤 User Profile & Settings
+- Edit profile name & upload avatar (stored on Cloudinary)
+- Toggle: **Show last seen**, **Read receipts**, **Message sound**
+- Dark mode / light mode toggle (persisted in `localStorage`)
+
+### 💬 Conversations
+- 1-to-1 conversations between users
+- Search users by name and start a new chat
+- Conversation list with last message preview, time, and unread count
+- Online/offline status and last seen (with privacy settings)
+- **Pin** conversations to always show on top
+- **Mute** conversations (no sound/notifications)
+- **Delete** conversation (removes all messages)
+- **Block/Unblock** users (blocks chat in both UI and socket flow)
+
+### ✉️ Messages
+- **Real-time** sending and receiving via Socket.io
+- Message types: **Text** and **Images** (uploaded to Cloudinary)
+- **Reply** to a specific message (with preview + scroll-to-original)
+- **Edit** own messages (with "edited" tag)
+- **Delete** message:
+  - *Delete for me*
+  - *Delete for everyone* (replaced with "This message was deleted")
+- **Reactions:** emoji reaction bar on hover, toggle per user, reaction chips with counts
+- **Star / Unstar** messages per user
+- **Forward** messages to another conversation
+- **Read receipts:** sent → delivered → read (with double-tick indicator)
+- **Infinite scroll** upwards to load older messages
+
+### ⚡ Real-Time & Presence
+- JWT-protected Socket.io connection (server-side auth middleware)
+- Track multiple connections per user
+- Online status and last seen stored in DB
+- **Presence events** emitted to contacts on connect/disconnect
+- **Typing indicators** via `typing:start` / `typing:stop` events
+- Live updates for: new messages, edits, deletes, reactions, read/delivered status
+
+### 🔍 Search & UX Enhancements
+- **In-conversation search** by message content (jump to message on click)
+- **Global user search** by name (to start new chat)
+- **Browser tab unread count** — title updates e.g. `(3) ChatApp`, resets on focus
+- **Desktop notifications** for new messages when tab is hidden
+- **Message sound** using Web Audio API (skipped when muted or disabled)
+- **Responsive layout** — sidebar vs chat area with back button on mobile
+- WhatsApp Web-style empty state when no conversation is selected
+
+---
+
+## 📁 Project Structure
+
+```
+chat-app/
 ├── backend/
-│   ├── server.js              # Express app + Socket.io server bootstrap
-│   ├── package.json
-│   ├── config/
-│   │   └── cloudinary.js      # Cloudinary + Multer storage configs
-│   ├── controllers/
-│   │   ├── authController.js        # Register, login, verify, forgot/reset password
-│   │   ├── conversationController.js# List/create/pin/mute/delete conversations, block user
-│   │   ├── messageController.js     # List/search/star/forward/upload messages
-│   │   └── userController.js        # Search users, profile, settings, password, avatar, delete
-│   ├── middleware/
-│   │   └── auth.js            # JWT auth middleware for protected routes
+│   ├── server.js                  # Express app, Socket.io, MongoDB
 │   ├── models/
-│   │   ├── User.js
-│   │   ├── Conversation.js
-│   │   └── Message.js
+│   │   ├── User.js                # User model (settings, presence, tokens)
+│   │   ├── Conversation.js        # Conversations (participants, pin/mute)
+│   │   └── Message.js             # Messages (content, reactions, status)
+│   ├── controllers/
+│   │   ├── authController.js      # register, login, forgot/reset password
+│   │   ├── conversationController.js  # list, create, pin/mute, delete, block
+│   │   ├── messageController.js   # fetch (paginated), upload, search, star, forward
+│   │   └── userController.js      # search, profile/settings, avatar, delete account
 │   ├── routes/
 │   │   ├── auth.js
 │   │   ├── users.js
 │   │   ├── conversations.js
 │   │   └── messages.js
+│   ├── middleware/
+│   │   └── auth.js                # JWT auth middleware
+│   ├── config/
+│   │   └── cloudinary.js          # Cloudinary + multer config
 │   └── socket/
-│       └── socketHandler.js   # All Socket.io events (send/read/edit/delete/react/typing)
+│       └── socketHandler.js       # All socket events (presence, messages, etc.)
+│
 └── frontend/
-	 ├── package.json
-	 ├── vite.config.js, tailwind.config.js, etc.
-	 └── src/
-		  ├── main.jsx, App.jsx  # App entry + routing
-		  ├── api/axios.js       # Axios instance with JWT interceptor
-		  ├── context/
-		  │   ├── AuthContext.jsx    # Auth state, login/logout, verify
-		  │   └── SocketContext.jsx  # Socket.io client, connection state
-		  ├── pages/
-		  │   ├── Login.jsx          # Login/register + forgot/reset password UI
-		  │   └── Chat.jsx           # Main chat layout
-		  └── components/
-				├── Sidebar.jsx        # Conversations list, search users, profile panel
-				├── SearchPanel.jsx    # User search + start conversation
-				├── ProfilePanel.jsx   # Avatar, name, settings, password, delete account
-				├── ChatHeader.jsx     # Contact info, presence, block user, search in chat
-				├── MessageArea.jsx    # Messages list, search in conversation, reactions, etc.
-				├── MessageInput.jsx   # Text/emoji/image input, reply, optimistic updates
-				├── ProtectedRoute.jsx # Route guard for authenticated pages
-				└── others (header, panels, etc.)
-``
-
----
-
-## Backend – API Overview
-
-All protected routes use the `Authorization: Bearer <token>` header with a JWT created on login/register.
-
-### Auth routes (`/api/auth`)
-
-- `POST /register` – Register a new user.
-- `POST /login` – Login, returns `token` and `user` profile.
-- `GET /verify` – Verify token and return current user.
-- `POST /forgot-password` – Send password reset email with secure token.
-- `PUT /reset-password/:token` – Reset password using the token from the email.
-
-### User routes (`/api/users`)
-
-- `GET /search?query=...` – Search users by name (excludes blocked/blocked‑you and yourself).
-- `PUT /profile` – Update profile fields (currently full name).
-- `PUT /settings` – Update `showLastSeen`, `showReadReceipts`, `soundEnabled`.
-- `PUT /password` – Change password (requires current password).
-- `POST /avatar` – Upload avatar image (Cloudinary).
-- `DELETE /account` – Delete account (requires password; cascades cleanup).
-
-### Conversation routes (`/api/conversations`)
-
-- `GET /` – List all conversations for the logged‑in user, including:
-  - `participants`
-  - `lastMessage` and `lastMessageAt`
-  - `unreadCount` per conversation
-  - `isPinned`, `isMuted`
-- `POST /` – Create or get an existing 1‑to‑1 conversation with `participantId`.
-- `PUT /:conversationId/pin` – Toggle pinned state for current user.
-- `PUT /:conversationId/mute` – Toggle muted state for current user.
-- `DELETE /:conversationId` – Delete conversation and its messages.
-- `PUT /block/:targetUserId` – Block/unblock a user (affects messaging and search).
-
-### Message routes (`/api/messages`)
-
-- `GET /:conversationId` – Paginated list of messages in a conversation.
-- `GET /:conversationId/search?q=...` – Search messages by text within a conversation.
-- `PUT /:messageId/star` – Toggle star for a specific message for the current user.
-- `POST /:messageId/forward` – Forward a message to another conversation.
-- `POST /upload` – Upload an image (`multipart/form-data` with field `image`).
-
----
-
-## Realtime – Socket.io Events
-
-The client connects with:
-
-```js
-io(VITE_API_URL, { auth: { token } });
+    └── src/
+        ├── main.jsx               # App entry, theme bootstrap
+        ├── App.jsx                # Routes, providers, route guards
+        ├── api/
+        │   └── axios.js           # Axios instance + auth interceptors
+        ├── context/
+        │   ├── AuthContext.jsx    # Auth state, login/logout, persistence
+        │   └── SocketContext.jsx  # Socket connection lifecycle
+        ├── pages/
+        │   ├── Login.jsx          # Login / register / forgot / reset flow
+        │   └── Chat.jsx           # Main chat layout (sidebar + message area)
+        └── components/
+            ├── Sidebar.jsx        # Conversations list, presence, pin/mute/delete
+            ├── SearchPanel.jsx    # Search users & start new chat
+            ├── ProfilePanel.jsx   # Profile, avatar, settings, theme, password
+            ├── ChatHeader.jsx     # Conversation header, presence, block user
+            ├── MessageArea.jsx    # Messages list, pagination, actions, search
+            ├── MessageInput.jsx   # Text/emoji/image input, typing indicator
+            └── ProtectedRoute.jsx # Auth guard for private routes
 ```
 
-**Client → Server**
-- `message:send` – Send a message (text/image) with `conversationId`, `content`, `messageType`, optional `replyTo`, and `tempId` for optimistic UI.
-- `message:read` – Mark all messages in a conversation as read.
-- `typing:start` / `typing:stop` – Typing indicators per conversation.
-- `message:react` – Add/update/remove a reaction on a message.
-- `message:edit` – Edit your own message (text only).
-- `message:delete` – Delete for me or for everyone.
-
-**Server → Client**
-- `message:receive` – New message in a conversation (used for both real messages and image upload completions).
-- `message:status` – Updates status (`sent`, `delivered`, `read`) and timestamps.
-- `message:react:update` – Updated reactions array for a message.
-- `message:edited` – Updated content and edit metadata.
-- `message:deleted` – Delete‑for‑me or delete‑for‑everyone notification.
-- `presence:update` – Online/offline + last‑seen changes for contacts.
-- `message:error` – Error for blocked conversations, etc.
-
 ---
 
-## Running the Project Locally
+## 🔐 Environment Variables
 
-### 1. Prerequisites
-
-- Node.js (LTS recommended)
-- MongoDB (local instance or MongoDB Atlas URI)
-- Cloudinary account (for avatars & message images)
-- Gmail (or another SMTP account) for password reset emails
-
-### 2. Backend setup
-
-```bash
-cd backend
-npm install
-```
-
-Create a `.env` file in `backend/`:
+### Backend — `backend/.env`
 
 ```env
 PORT=5000
-MONGODB_URI=mongodb+srv://...
-JWT_SECRET=your_jwt_secret_here
-FRONTEND_URL=http://localhost:5173
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret_key
 
-EMAIL_USER=yourgmail@gmail.com
-EMAIL_PASS=your_app_password_or_smtp_password
+FRONTEND_URL=http://localhost:5173
 
 CLOUDINARY_CLOUD_NAME=your_cloud_name
 CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
+
+EMAIL_USER=your_gmail@gmail.com
+EMAIL_PASS=your_app_password
 ```
 
-Then start the backend:
-
-```bash
-npm run dev
-```
-
-### 3. Frontend setup
-
-```bash
-cd frontend
-npm install
-```
-
-Create a `.env` file in `frontend/`:
+### Frontend — `frontend/.env`
 
 ```env
 VITE_API_URL=http://localhost:5000
 ```
 
-Then start the frontend:
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js (v18+)
+- MongoDB (local or Atlas)
+- Cloudinary account
+- Gmail account (for password reset emails)
+
+### 1. Clone the repository
 
 ```bash
+git clone https://github.com/your-username/chat-app.git
+cd chat-app
+```
+
+### 2. Install dependencies
+
+```bash
+# Backend
+cd backend
+npm install
+
+# Frontend
+cd ../frontend
+npm install
+```
+
+### 3. Configure environment
+
+Create `.env` files in both `backend/` and `frontend/` using the variables listed above.
+
+### 4. Run the backend
+
+```bash
+cd backend
+
+# Development (with nodemon)
+npm run dev
+
+# or Production
+npm start
+```
+
+### 5. Run the frontend
+
+```bash
+cd frontend
 npm run dev
 ```
 
-The Vite dev server usually runs on `http://localhost:5173`. This should match `FRONTEND_URL` in the backend `.env`.
+Open [http://localhost:5173](http://localhost:5173) in your browser. ✅
 
 ---
 
-## Typical User Flow
+## 📦 Build & Deployment
 
-1. **Register** a new account or **login** with an existing one.
-2. After login, you land on the **Chats** page:
-	- Start a new chat from **Search** (search users by name).
-	- Existing chats show avatar, last message, time, and unread badge.
-3. Inside a chat:
-	- Send **text**, **emoji**, or **image** messages.
-	- Reply, react, edit, delete, and forward messages.
-	- See presence (online/last seen), typing indicator, and message statuses.
-	- Search inside the conversation and jump to matching messages.
-4. From the **Profile** panel:
-	- Update your **avatar** and **display name**.
-	- Toggle **dark mode**, last seen, read receipts, and sounds.
-	- Change your password or permanently delete your account.
-5. Use the chat header menu to **block/unblock** a user if needed.
+### Frontend — Vercel / Netlify
+
+```bash
+cd frontend
+npm run build
+# Deploy the generated dist/ folder
+```
+
+> Set `VITE_API_URL` to your deployed backend URL in the hosting environment variables.
+
+### Backend — Render / Railway
+
+```bash
+cd backend
+npm start
+```
+
+> Set all environment variables on your hosting platform.
+> Make sure `FRONTEND_URL` matches your deployed frontend URL for CORS to work correctly.
 
 ---
 
-## Notes & Design Decisions
+<div align="center">
 
-- Messages are written to MongoDB **before** being emitted over Socket.io so they are never lost, even if the recipient is offline.
-- Presence uses a per‑user connection counter to handle multiple tabs/devices: the user stays online until all connections close.
-- REST APIs are used for initial data (conversations, message history, search), while Socket.io is used for **realtime events only**, which keeps the architecture simple and reliable.
+Made with ❤️ using MERN Stack + Socket.io
 
-You can customize styling, add group chats, or extend the data model further based on these foundations.
+</div>
