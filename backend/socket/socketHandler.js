@@ -96,33 +96,39 @@ function initSocket(io) {
         status: "sent",
       });
 
-      await Conversation.findByIdAndUpdate(conversationId, {
-        lastMessage: message._id,
-        lastMessageAt: new Date(),
-      });
+      const populatePaths = [{ path: "sender", select: "_id fullName avatar" }];
+      if (replyTo) {
+        populatePaths.push({
+          path: "replyTo",
+          select: "_id content messageType sender deletedForEveryone",
+          populate: { path: "sender", select: "_id fullName avatar" },
+        });
+      }
 
-      await message.populate("sender", "_id fullName avatar");
-      await message.populate({
-        path: "replyTo",
-        select: "_id content messageType sender deletedForEveryone",
-        populate: { path: "sender", select: "_id fullName avatar" },
-      });
+      const [populatedMessage] = await Promise.all([
+        message.populate(populatePaths),
+        Conversation.findByIdAndUpdate(conversationId, {
+          lastMessage: message._id,
+          lastMessageAt: new Date(),
+        }),
+      ]);
 
       io.to(conversationId).emit("message:receive", {
-        ...message.toObject(),
+        ...populatedMessage.toObject(),
         tempId,
       });
 
       if (recipientId && userConnections[recipientId.toString()] > 0) {
-        await Message.findByIdAndUpdate(message._id, {
-          status: "delivered",
-          deliveredAt: new Date(),
-        });
+        const deliveredAt = new Date();
         io.to(socket.userId).emit("message:status", {
           messageId: message._id,
           status: "delivered",
-          deliveredAt: new Date(),
+          deliveredAt,
         });
+        Message.findByIdAndUpdate(message._id, {
+          status: "delivered",
+          deliveredAt,
+        }).exec();
       }
     });
 
@@ -137,17 +143,21 @@ function initSocket(io) {
         conversationId,
         sender: { $ne: socket.userId },
         status: { $ne: "read" },
-      });
+      }).select("_id sender");
+
+      if (messages.length === 0) return;
+
+      const readAt = new Date();
+      await Message.updateMany(
+        { _id: { $in: messages.map((m) => m._id) } },
+        { $set: { status: "read", readAt } }
+      );
 
       for (const msg of messages) {
-        await Message.findByIdAndUpdate(msg._id, {
-          status: "read",
-          readAt: new Date(),
-        });
         io.to(msg.sender.toString()).emit("message:status", {
           messageId: msg._id,
           status: "read",
-          readAt: new Date(),
+          readAt,
         });
       }
     });
