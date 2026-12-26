@@ -11,12 +11,24 @@ const conversationRoutes = require("./routes/conversations");
 const messageRoutes = require("./routes/messages");
 const { initSocket } = require("./socket/socketHandler");
 
+const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:5173")
+  .split(",")
+  .map((o) => o.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
+const corsOrigin = (origin, callback) => {
+  if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ""))) {
+    return callback(null, true);
+  }
+  return callback(new Error("Not allowed by CORS"));
+};
+
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server, { cors: { origin: process.env.FRONTEND_URL } });
+const io = new Server(server, { cors: { origin: corsOrigin, credentials: true } });
 app.set("io", io);
 
-app.use(cors({ origin: process.env.FRONTEND_URL, credentials: true }));
+app.use(cors({ origin: corsOrigin, credentials: true }));
 app.use(express.json());
 
 // Auth routes without rate limiting (to avoid 429s during development)
